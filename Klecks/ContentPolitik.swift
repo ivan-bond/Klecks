@@ -1,0 +1,405 @@
+import Foundation
+
+private typealias M = MapBank
+
+extension Library {
+    static let politik: [Topic] = [
+        Topic("grundgesetz", subject: "politik", title: "Grundgesetz", subtitle: "Verfassung & Grundrechte", icon: "book.closed.fill",
+              cards: [
+                rc("Das Grundgesetz", "book.closed.fill",
+                   "Das **Grundgesetz** ist die Verfassung Deutschlands und gilt seit 1949. Es beginnt mit den **Grundrechten** – an erster Stelle die Würde des Menschen. Ändern kann man es nur mit einer **Zweidrittelmehrheit** in Bundestag und Bundesrat.",
+                   "Artikel 1: „Die Würde des Menschen ist unantastbar.“"),
+                rc("Grundrechte", "hand.raised.fill",
+                   "Die Artikel 1 bis 19 enthalten die **Grundrechte**, etwa die Gleichheit vor dem Gesetz (Art. 3), die Glaubensfreiheit (Art. 4) und die Meinungsfreiheit (Art. 5). Wer sich in seinen Grundrechten verletzt sieht, kann **Verfassungsbeschwerde** beim Bundesverfassungsgericht einlegen.",
+                   "Art. 1–19: die Grundrechte.")
+              ],
+              questions: [
+                mcQ("Womit beginnt Artikel 1 des Grundgesetzes?", right: "Die Würde des Menschen ist unantastbar.", wrong: ["Alle Staatsgewalt geht vom Volke aus.", "Alle Menschen sind vor dem Gesetz gleich.", "Die Bundesrepublik ist ein Bundesstaat."],
+                    "Der Satz ist durch die „Ewigkeitsklausel“ vor jeder Änderung geschützt."),
+                mcQ("Welche Artikel des Grundgesetzes enthalten die Grundrechte?", right: "Artikel 1 bis 19", wrong: ["Artikel 1 bis 10", "Artikel 20 bis 37", "Artikel 50 bis 80"],
+                    "Danach folgen die Regeln über Bund, Länder und Verfassungsorgane."),
+                tfQ("Das Grundgesetz kann mit einfacher Mehrheit geändert werden.", false,
+                    "Nötig ist eine Zweidrittelmehrheit in Bundestag und Bundesrat."),
+                matchQ("Artikel und Inhalt", [("Art. 1", "Menschenwürde"), ("Art. 3", "Gleichheit vor dem Gesetz"), ("Art. 5", "Meinungs- und Pressefreiheit"), ("Art. 20", "Demokratie, Sozialstaat, Bundesstaat")],
+                       "Art. 20 legt die Grundprinzipien des Staates fest."),
+                gapQ("Menschenwürde und Staatsprinzipien schützt die sogenannte ___.", right: "Ewigkeitsklausel", wrong: ["Notstandsklausel", "Präambel", "Sperrklausel"],
+                     "Sie steht in Artikel 79 Absatz 3."),
+                mcQ("Wie nennt man den Grundsatz „Alle Staatsgewalt geht vom Volke aus“?", right: "Volkssouveränität", wrong: ["Gewaltenteilung", "Föderalismus", "Subsidiarität"],
+                    "Er steht in Artikel 20 Absatz 2."),
+                tfQ("Wer sich in seinen Grundrechten verletzt sieht, kann sich an das Bundesverfassungsgericht wenden.", true,
+                    "Das Mittel dafür heißt Verfassungsbeschwerde."),
+                mcQ("Warum heißt die Verfassung „Grundgesetz“?", right: "Sie war bis zur Wiedervereinigung als vorläufig gedacht.", wrong: ["Weil sie besonders kurz ist.", "Weil sie nur für Bundesländer gilt.", "Weil der Bundespräsident sie schreibt."],
+                    "Man wollte die deutsche Teilung nicht mit einer endgültigen Verfassung besiegeln."),
+                tfQ("Die Todesstrafe ist laut Grundgesetz abgeschafft.", true,
+                    "Das steht in Artikel 102."),
+                mcQ("Welches Grundrecht schützt Artikel 4?", right: "Glaubens- und Gewissensfreiheit", wrong: ["Versammlungsfreiheit", "Briefgeheimnis", "Berufsfreiheit"],
+                    "Jeder darf seinen Glauben frei wählen – oder keinen haben."),
+                orderQ("Wie das Grundgesetz entstand", ["Ende des Zweiten Weltkriegs", "Parlamentarischer Rat tagt in Bonn", "Grundgesetz wird verkündet", "Beitritt der neuen Länder"],
+                       "1945, 1948/49, 1949 und 1990.")
+              ],
+              maps: [
+                mapCityQ("Tippe auf Bonn, wo der Parlamentarische Rat das Grundgesetz ausarbeitete.", .germany,
+                         [M.bonn, M.berlin, M.frankfurt, M.muenchen, M.hamburg], answer: "Bonn",
+                         "Der Rat tagte im Museum Koenig und in der Pädagogischen Akademie in Bonn.")
+              ],
+              advanced: [
+                mcQ("Wie heißt Artikel 79 Absatz 3, der bestimmte Verfassungsprinzipien unabänderlich macht?", right: "Ewigkeitsklausel", wrong: ["Notstandsklausel", "Öffnungsklausel", "Generalklausel"], "Geschützt sind unter anderem die Menschenwürde und der Bundesstaat."),
+                mcQ("Welche Mehrheit braucht eine Grundgesetzänderung?", right: "Zwei Drittel in Bundestag und Bundesrat", wrong: ["Einfache Mehrheit im Bundestag", "Drei Viertel im Bundestag", "Eine Volksabstimmung"], "Im Bundestag sind es zwei Drittel der Mitglieder, im Bundesrat zwei Drittel der Stimmen."),
+                mcQ("An welchem Tag wurde das Grundgesetz verkündet?", right: "23. Mai 1949", wrong: ["8. Mai 1949", "3. Oktober 1949", "20. Juni 1948"], "Der 23. Mai gilt als Geburtstag der Bundesrepublik."),
+                tfQ("Die Versammlungsfreiheit in Artikel 8 ist ausdrücklich als Recht aller Deutschen formuliert.", true, "Man spricht von einem Deutschengrundrecht; andere Gesetze schützen auch Ausländer."),
+                mcQ("Welcher Artikel schützt das Eigentum?", right: "Artikel 14", wrong: ["Artikel 2", "Artikel 10", "Artikel 20"], "Dort steht auch: „Eigentum verpflichtet.“")
+              ]),
+
+        Topic("organe", subject: "politik", title: "Verfassungsorgane", subtitle: "Wer macht was im Bund", icon: "building.columns.fill",
+              cards: [
+                rc("Wer macht was?", "square.grid.2x2.fill",
+                   "Der **Bundestag** wird vom Volk gewählt und beschließt Gesetze. Über den **Bundesrat** wirken die 16 Länder mit. Die **Bundesregierung** führt die Geschäfte, der **Bundespräsident** vertritt das Land nach außen. Das **Bundesverfassungsgericht** wacht über das Grundgesetz.",
+                   "Direkt vom Volk gewählt wird nur der Bundestag."),
+                rc("Kanzler und Präsident", "person.2.fill",
+                   "Der **Bundeskanzler** bestimmt die Richtlinien der Politik und wird vom Bundestag gewählt. Abwählen kann ihn der Bundestag nur mit einem **konstruktiven Misstrauensvotum** – also indem er gleichzeitig einen Nachfolger wählt. Den **Bundespräsidenten** wählt die **Bundesversammlung** für fünf Jahre.",
+                   "Konstruktives Misstrauensvotum: Abwahl nur mit Nachfolger.")
+              ],
+              questions: [
+                mcQ("Wer wählt die Bundeskanzlerin oder den Bundeskanzler?", right: "Der Bundestag", wrong: ["Das Volk direkt", "Der Bundesrat", "Der Bundespräsident"],
+                    "Der Bundespräsident schlägt vor, der Bundestag wählt."),
+                mcQ("Wer ist das Staatsoberhaupt Deutschlands?", right: "Bundespräsident(in)", wrong: ["Bundeskanzler(in)", "Bundestagspräsident(in)", "Präsident(in) des Bundesrates"],
+                    "Das Staatsoberhaupt unterzeichnet Gesetze und vertritt Deutschland völkerrechtlich."),
+                matchQ("Verfassungsorgan und Aufgabe", [("Bundestag", "Beschließt Gesetze"), ("Bundesrat", "Vertritt die Länder"), ("Bundesregierung", "Führt die Regierungsgeschäfte"), ("Bundesverfassungsgericht", "Wacht über das Grundgesetz")],
+                       "Zusammen bilden sie das Gerüst der Gewaltenteilung im Bund."),
+                mcQ("Wo sitzt das Bundesverfassungsgericht?", right: "Karlsruhe", wrong: ["Berlin", "Leipzig", "Bonn"],
+                    "Bewusst nicht in der Hauptstadt – als Zeichen der Unabhängigkeit."),
+                mcQ("Wer wählt den Bundespräsidenten?", right: "Die Bundesversammlung", wrong: ["Der Bundestag allein", "Das Volk", "Der Bundesrat"],
+                    "Sie besteht aus allen Bundestagsabgeordneten und ebenso vielen Vertretern der Länder."),
+                tfQ("Ein Bundespräsident kann einmal direkt wiedergewählt werden.", true,
+                    "Mehr als zwei Amtszeiten hintereinander sind nicht erlaubt."),
+                gapQ("Den Kanzler kann der Bundestag nur durch ein ___ Misstrauensvotum abwählen.", right: "konstruktives", wrong: ["einfaches", "geheimes", "doppeltes"],
+                     "Das soll verhindern, dass das Land ohne Regierung dasteht – eine Lehre aus Weimar."),
+                mcQ("Wie lange dauert die Amtszeit des Bundespräsidenten?", right: "5 Jahre", wrong: ["4 Jahre", "6 Jahre", "7 Jahre"],
+                    "Die Amtszeit ist bewusst länger als die Wahlperiode des Bundestags."),
+                orderQ("Wie entsteht ein Bundesgesetz?", ["Gesetzentwurf wird eingebracht", "Bundestag berät und beschließt", "Bundesrat befasst sich damit", "Bundespräsident fertigt aus", "Verkündung im Bundesgesetzblatt"],
+                       "Erst mit der Verkündung kann ein Gesetz in Kraft treten."),
+                tfQ("Im Bundesrat sitzen Mitglieder der Landesregierungen.", true,
+                    "Sie werden nicht gewählt, sondern von den Landesregierungen entsandt."),
+                mcQ("Wer bestimmt die Richtlinien der Politik?", right: "Bundeskanzler(in)", wrong: ["Bundespräsident(in)", "Bundesrat", "Bundestagspräsident(in)"],
+                    "Man spricht von der Richtlinienkompetenz (Art. 65 GG).")
+              ],
+              maps: [
+                mapCityQ("Tippe auf Karlsruhe, den Sitz des Bundesverfassungsgerichts.", .germany,
+                         [City("Karlsruhe", 8.40, 49.01), M.berlin, M.leipzig, M.bonn, M.hamburg], answer: "Karlsruhe",
+                         "In Karlsruhe sitzt auch der Bundesgerichtshof."),
+                mapCityQ("Tippe auf Berlin, den Sitz von Bundestag und Bundesregierung.", .germany,
+                         [M.berlin, M.bonn, M.frankfurt, M.muenchen, M.hamburg], answer: "Berlin",
+                         "Der Bundestag tagt seit 1999 im Reichstagsgebäude.")
+              ],
+              advanced: [
+                mcQ("Wer vertritt den Bundespräsidenten bei Verhinderung?", right: "Die Präsidentin oder der Präsident des Bundesrates", wrong: ["Der Bundeskanzler", "Der Bundestagspräsident", "Der Außenminister"], "So steht es in Artikel 57 des Grundgesetzes."),
+                mcQ("Aus wie vielen Richterinnen und Richtern besteht das Bundesverfassungsgericht?", right: "16", wrong: ["9", "12", "20"], "Sie verteilen sich auf zwei Senate mit je acht Mitgliedern."),
+                mcQ("Wie lange dauert die Amtszeit am Bundesverfassungsgericht?", right: "12 Jahre", wrong: ["4 Jahre", "8 Jahre", "Auf Lebenszeit"], "Eine Wiederwahl ist ausgeschlossen."),
+                tfQ("Die Bundesministerinnen und Bundesminister werden vom Bundestag gewählt.", false, "Der Bundespräsident ernennt sie auf Vorschlag des Kanzlers."),
+                gapQ("Die Versammlung, die den Bundespräsidenten wählt, heißt ___.", right: "Bundesversammlung", wrong: ["Bundeskonvent", "Länderkammer", "Vermittlungsausschuss"], "Sie besteht aus den Bundestagsabgeordneten und ebenso vielen Vertretern der Länder.")
+              ]),
+
+        Topic("wahlen", subject: "politik", title: "Wahlen & Parteien", subtitle: "Stimmen, Sitze, Mehrheiten", icon: "checkmark.square.fill",
+              cards: [
+                rc("Zwei Stimmen", "checkmark.square.fill",
+                   "Bei der Bundestagswahl hat man zwei Stimmen. Mit der **Erststimme** wählt man eine Person aus dem eigenen Wahlkreis. Die **Zweitstimme** geht an eine Partei – sie entscheidet, wie viele Sitze jede Partei bekommt.",
+                   "Für die Sitzverteilung zählt die Zweitstimme."),
+                rc("Hürden und Grundsätze", "percent",
+                   "Eine Partei zieht in der Regel nur in den Bundestag ein, wenn sie mindestens **5 % der Zweitstimmen** erhält. Ausnahmen gelten für Parteien nationaler Minderheiten. Wahlen sind **allgemein, unmittelbar, frei, gleich und geheim**. Parteien, die gemeinsam regieren, bilden eine **Koalition**.",
+                   "Fünf Wahlgrundsätze: allgemein, unmittelbar, frei, gleich, geheim.")
+              ],
+              questions: [
+                tfQ("Der Bundestag wird regulär alle vier Jahre gewählt.", true,
+                    "Bei vorgezogenen Neuwahlen kann es auch früher passieren."),
+                gapQ("Mit der ___ wählt man bei der Bundestagswahl eine Partei.", right: "Zweitstimme", wrong: ["Erststimme", "Drittstimme", "Briefstimme"],
+                     "Die Erststimme gilt einer Person im Wahlkreis."),
+                tfQ("Bei der Bundestagswahl darf man ab 16 Jahren wählen.", false,
+                    "Für den Bundestag gilt 18. Bei der Europawahl liegt das Wahlalter in Deutschland bei 16."),
+                mcQ("Wie viele Stimmen hat man bei der Bundestagswahl?", right: "Zwei", wrong: ["Eine", "Drei", "So viele wie Parteien"],
+                    "Erst- und Zweitstimme."),
+                mcQ("Wie viel Prozent der Zweitstimmen braucht eine Partei in der Regel für den Bundestag?", right: "5 %", wrong: ["3 %", "10 %", "1 %"],
+                    "Die Hürde soll eine Zersplitterung des Parlaments verhindern."),
+                matchQ("Wahlgrundsatz und Bedeutung", [("allgemein", "Alle Staatsbürger ab 18 dürfen wählen"), ("gleich", "Jede Stimme zählt gleich viel"), ("geheim", "Niemand sieht, wie man wählt"), ("unmittelbar", "Abgeordnete werden direkt gewählt")],
+                       "Die Grundsätze stehen in Artikel 38 des Grundgesetzes."),
+                tfQ("In Deutschland besteht Wahlpflicht.", false,
+                    "Wählen ist ein Recht, aber keine Pflicht."),
+                mcQ("Was ist eine Koalition?", right: "Ein Bündnis von Parteien, die zusammen regieren", wrong: ["Ein Wahlkreis", "Eine Partei im Bundesrat", "Eine Volksabstimmung"],
+                    "Meist braucht es eine Koalition, weil keine Partei allein die Mehrheit hat."),
+                gapQ("Die Parteien, die nicht an der Regierung beteiligt sind, bilden die ___.", right: "Opposition", wrong: ["Koalition", "Fraktion", "Exekutive"],
+                     "Die Opposition kontrolliert und kritisiert die Regierung."),
+                mcQ("Wie heißt der Zusammenschluss der Abgeordneten einer Partei im Bundestag?", right: "Fraktion", wrong: ["Koalition", "Kabinett", "Ausschuss"],
+                    "Fraktionen bekommen Redezeit, Ausschusssitze und Geld für Mitarbeiter."),
+                tfQ("Bei der Europawahl dürfen in Deutschland bereits 16-Jährige wählen.", true,
+                    "Das gilt seit der Europawahl 2024.")
+              ],
+              maps: [
+                mapIdentifyQ("In diesem Nachbarland Deutschlands gilt Wahlpflicht.", .westEurope, "BE",
+                             right: "Belgien", wrong: ["Niederlande", "Deutschland", "Frankreich"],
+                             "Belgien hat die Wahlpflicht schon 1893 eingeführt.")
+              ],
+              advanced: [
+                mcQ("Wie viele Wahlkreise gibt es bei der Bundestagswahl seit 2002?", right: "299", wrong: ["199", "398", "630"], "In jedem Wahlkreis kandidieren Personen für die Erststimme."),
+                mcQ("Auf wie viele Sitze begrenzt die Wahlrechtsreform von 2023 den Bundestag?", right: "630", wrong: ["598", "709", "736"], "Überhang- und Ausgleichsmandate wurden abgeschafft."),
+                mcQ("Welche Stimme entscheidet vor allem über das Kräfteverhältnis der Parteien im Bundestag?", right: "Zweitstimme", wrong: ["Erststimme", "Beide genau gleich", "Die Briefwahlstimme"], "Die Erststimme gilt einer Person im Wahlkreis."),
+                tfQ("Über das Verbot einer Partei entscheidet das Bundesverfassungsgericht.", true, "Weder Regierung noch Bundestag können eine Partei selbst verbieten."),
+                gapQ("Eine Regierung ohne eigene Mehrheit im Parlament nennt man ___.", right: "Minderheitsregierung", wrong: ["Große Koalition", "Schattenkabinett", "Übergangsparlament"], "Sie braucht für Beschlüsse Stimmen aus der Opposition.")
+              ]),
+
+        Topic("foederalismus", subject: "politik", title: "Föderalismus", subtitle: "Bund, Länder, Gemeinden", icon: "square.split.2x2.fill",
+              cards: [
+                rc("Ein Bundesstaat", "square.split.2x2.fill",
+                   "Deutschland ist ein **Bundesstaat**: Die Macht ist zwischen dem Bund und **16 Ländern** geteilt. Jedes Land hat ein eigenes Parlament – meist **Landtag** genannt – und eine Regierung, in den meisten Ländern geführt von einem **Ministerpräsidenten**. **Schule, Polizei und Kultur** sind vor allem Ländersache.",
+                   "Bildung ist Ländersache."),
+                rc("Politik vor der Haustür", "house.fill",
+                   "Die unterste Ebene sind **Gemeinden** und **Kreise**. Sie kümmern sich etwa um Kitas, Straßen, Müllabfuhr und Büchereien. An der Spitze einer Gemeinde steht meist ein **Bürgermeister**. Bei **Kommunalwahlen** dürfen auch EU-Bürger mitwählen.",
+                   "Kommunalwahl: auch für EU-Bürger.")
+              ],
+              questions: [
+                mcQ("Wie heißt in den meisten Bundesländern die Regierungschefin oder der Regierungschef?", right: "Ministerpräsident(in)", wrong: ["Bundeskanzler(in)", "Landrat", "Gouverneur(in)"],
+                    "In Berlin, Hamburg und Bremen heißt das Amt anders, etwa Erster Bürgermeister."),
+                tfQ("Schulpolitik ist in Deutschland hauptsächlich Sache der Länder.", true,
+                    "Darum unterscheiden sich Lehrpläne und Abiturregeln von Land zu Land."),
+                mcQ("Wie heißt das Parlament in den meisten Bundesländern?", right: "Landtag", wrong: ["Bundesrat", "Stadtrat", "Kreistag"],
+                    "In Stadtstaaten heißt es Bürgerschaft oder Abgeordnetenhaus."),
+                gapQ("Die Länder wirken über den ___ an der Gesetzgebung des Bundes mit.", right: "Bundesrat", wrong: ["Bundestag", "Landtag", "Kreistag"],
+                     "Bei vielen Gesetzen braucht es seine Zustimmung."),
+                tfQ("EU-Bürger dürfen in Deutschland bei Kommunalwahlen wählen.", true,
+                    "Bei Landtags- und Bundestagswahlen dürfen sie dagegen nicht wählen."),
+                mcQ("Was gehört typischerweise zu den Aufgaben einer Gemeinde?", right: "Müllabfuhr", wrong: ["Außenpolitik", "Bundeswehr", "Geldpolitik"],
+                    "Gemeinden regeln die „Angelegenheiten der örtlichen Gemeinschaft“."),
+                matchQ("Ebene und Beispiel", [("Bund", "Verteidigung"), ("Land", "Schulen"), ("Gemeinde", "Kindergärten"), ("EU", "Binnenmarkt")],
+                       "Jede Ebene hat eigene Zuständigkeiten."),
+                mcQ("Wer steht meist an der Spitze einer Stadt oder Gemeinde?", right: "Bürgermeister(in)", wrong: ["Ministerpräsident(in)", "Bundesrat", "Landrat"],
+                    "Ein Landrat leitet dagegen einen Landkreis."),
+                tfQ("Das Wort Föderalismus kommt vom lateinischen „foedus“ – Bündnis.", true,
+                    "Ein föderaler Staat ist ein Bund aus Gliedstaaten."),
+                orderQ("Sortiere die Ebenen – kleinste zuerst", ["Gemeinde", "Landkreis", "Bundesland", "Bund", "Europäische Union"],
+                       "Man spricht von einem Mehrebenensystem."),
+                mcQ("Wie viele Stimmen hat ein Bundesland im Bundesrat mindestens?", right: "3", wrong: ["1", "2", "6"],
+                    "Je nach Einwohnerzahl sind es drei bis sechs Stimmen.")
+              ],
+              maps: [
+                mapCityQ("Tippe auf Stuttgart, die Hauptstadt von Baden-Württemberg.", .germany, M.landeshauptstaedte, answer: "Stuttgart",
+                         "Stuttgart liegt in einem Talkessel am Neckar."),
+                mapCityQ("Tippe auf Düsseldorf, die Hauptstadt von Nordrhein-Westfalen.", .germany, M.landeshauptstaedte, answer: "Düsseldorf",
+                         "Düsseldorf liegt am Rhein, Köln ein Stück weiter südlich."),
+                mapCityQ("Tippe auf Wiesbaden, die Hauptstadt von Hessen.", .germany, M.landeshauptstaedte, answer: "Wiesbaden",
+                         "Wiesbaden liegt am Rhein gegenüber von Mainz.")
+              ],
+              advanced: [
+                mcQ("Welches Gremium vermittelt bei Streit zwischen Bundestag und Bundesrat über Gesetze?", right: "Vermittlungsausschuss", wrong: ["Ältestenrat", "Bundesversammlung", "Koalitionsausschuss"], "Er ist mit Mitgliedern beider Häuser besetzt."),
+                mcQ("Wie viele Stimmen haben die bevölkerungsreichsten Länder im Bundesrat?", right: "6", wrong: ["4", "8", "10"], "Länder mit mehr als sieben Millionen Einwohnern haben sechs Stimmen."),
+                tfQ("Ein Land muss seine Stimmen im Bundesrat einheitlich abgeben.", true, "Eine Aufteilung innerhalb eines Landes ist nicht möglich."),
+                gapQ("Der Grundsatz, dass „Bundesrecht ___ Landesrecht“, steht in Artikel 31.", right: "bricht", wrong: ["ergänzt", "achtet", "folgt"], "Bei einem Widerspruch geht das Bundesrecht vor."),
+                mcQ("Welche Länderkonferenz stimmt die Schulpolitik untereinander ab?", right: "Kultusministerkonferenz", wrong: ["Innenministerkonferenz", "Bundesversammlung", "Städtetag"], "Sie sorgt zum Beispiel für die Anerkennung von Abschlüssen.")
+              ]),
+
+        Topic("eu", subject: "politik", title: "Europäische Union", subtitle: "Institutionen und Verträge", icon: "eurosign.circle.fill",
+              cards: [
+                rc("Vom Gemeinsamen Markt zur EU", "link",
+                   "Nach dem Zweiten Weltkrieg wollten europäische Staaten Kriege untereinander unmöglich machen. 1957 gründeten sechs Länder mit den **Römischen Verträgen** die Europäische Wirtschaftsgemeinschaft. Mit dem **Vertrag von Maastricht** wurde daraus 1993 die Europäische Union.",
+                   "Deutschland gehört zu den sechs Gründungsstaaten."),
+                rc("Wie die EU arbeitet", "building.columns.fill",
+                   "Die **EU-Kommission** schlägt Gesetze vor. Beschlossen werden sie vom **Europäischen Parlament**, das die Bürger alle fünf Jahre wählen, und vom **Rat**, in dem die Regierungen der Mitgliedstaaten sitzen. Nicht jedes Land zahlt mit dem Euro, und der **Schengen-Raum** umfasst auch Nicht-EU-Länder.",
+                   "EU, Euro-Zone und Schengen-Raum sind drei verschiedene Kreise.")
+              ],
+              questions: [
+                mcQ("Wie viele Mitgliedstaaten hat die Europäische Union?", right: "27", wrong: ["25", "28", "30"],
+                    "Seit dem Austritt des Vereinigten Königreichs 2020 sind es 27."),
+                mcQ("Wo hat das Europäische Parlament seinen offiziellen Sitz?", right: "Straßburg", wrong: ["Brüssel", "Luxemburg", "Den Haag"],
+                    "Die Plenarsitzungen finden in Straßburg statt, Ausschüsse tagen in Brüssel."),
+                tfQ("Die Schweiz ist Mitglied der EU.", false,
+                    "Die Schweiz ist über bilaterale Verträge mit der EU verbunden."),
+                matchQ("Institution und Sitz", [("Europäische Zentralbank", "Frankfurt am Main"), ("Europäischer Gerichtshof", "Luxemburg"), ("EU-Kommission", "Brüssel"), ("Europäisches Parlament", "Straßburg")],
+                       "Die EU verteilt ihre Institutionen bewusst auf mehrere Länder."),
+                mcQ("Welcher Vertrag gründete die Europäische Union?", right: "Vertrag von Maastricht", wrong: ["Vertrag von Lissabon", "Römische Verträge", "Schengener Abkommen"],
+                    "Er wurde 1992 unterzeichnet und trat 1993 in Kraft."),
+                orderQ("Bring die Ereignisse in die richtige Reihenfolge", ["Römische Verträge", "Vertrag von Maastricht tritt in Kraft", "Euro-Bargeld wird eingeführt", "Brexit"],
+                       "1957, 1993, 2002 und 2020."),
+                gapQ("Den Brexit beschlossen die Briten 2016 per ___.", right: "Referendum", wrong: ["Parlamentswahl", "Königserlass", "Gerichtsurteil"],
+                     "Knapp 52 % stimmten für den Austritt."),
+                tfQ("Alle EU-Staaten bezahlen mit dem Euro.", false,
+                    "Mehrere Länder, etwa Polen, Schweden und Dänemark, haben eigene Währungen."),
+                mcQ("Wie oft wird das Europäische Parlament gewählt?", right: "Alle 5 Jahre", wrong: ["Alle 4 Jahre", "Alle 6 Jahre", "Alle 2 Jahre"],
+                    "Es ist das einzige direkt gewählte Organ der EU."),
+                mcQ("Wofür steht der Schengen-Raum?", right: "Reisen ohne Grenzkontrollen", wrong: ["Gemeinsame Währung", "Gemeinsame Armee", "Gleiche Steuern"],
+                    "Benannt nach dem Ort Schengen in Luxemburg."),
+                mcQ("Wer schlägt in der EU neue Gesetze vor?", right: "Die EU-Kommission", wrong: ["Das Europäische Parlament", "Der Europäische Gerichtshof", "Die Europäische Zentralbank"],
+                    "Man nennt das Initiativrecht.")
+              ],
+              maps: [
+                mapCityQ("Tippe auf Straßburg, den Sitz des Europäischen Parlaments.", .westEurope,
+                         [M.strassburg, M.bruessel, M.luxemburg, M.frankfurt, City("Den Haag", 4.30, 52.08)], answer: "Straßburg",
+                         "Straßburg liegt im Elsass, direkt an der Grenze zu Deutschland."),
+                mapCityQ("Tippe auf Frankfurt am Main, den Sitz der Europäischen Zentralbank.", .westEurope,
+                         [M.strassburg, M.bruessel, M.luxemburg, M.frankfurt, City("Den Haag", 4.30, 52.08)], answer: "Frankfurt am Main",
+                         "Die EZB wacht über den Euro."),
+                mapCityQ("Tippe auf Brüssel, den Sitz der EU-Kommission.", .westEurope,
+                         [M.strassburg, M.bruessel, M.luxemburg, M.frankfurt, City("Den Haag", 4.30, 52.08)], answer: "Brüssel",
+                         "Brüssel ist auch Hauptstadt Belgiens und Sitz der NATO."),
+                mapCountryQ("Tippe auf das Land, das 2020 die EU verlassen hat.", .europe, "GB", "Der Austritt wurde am 31. Januar 2020 wirksam."),
+                mapCountryQ("Tippe auf Norwegen – kein EU-Mitglied, aber Teil des Schengen-Raums.", .europe, "NO",
+                            "Die Norweger lehnten einen EU-Beitritt zweimal per Volksabstimmung ab."),
+                mapIdentifyQ("Dieses Land trat 2013 als bislang letztes der EU bei.", .centralEurope, "HR",
+                             right: "Kroatien", wrong: ["Slowenien", "Serbien", "Bosnien und Herzegowina"],
+                             "Seit 2023 zahlt man in Kroatien mit dem Euro.")
+              ],
+              advanced: [
+                mcQ("Welches Land trat 2013 als bisher letztes der EU bei?", right: "Kroatien", wrong: ["Bulgarien", "Rumänien", "Serbien"], "Bulgarien und Rumänien kamen bereits 2007."),
+                mcQ("In welchem Gremium sitzen die Staats- und Regierungschefs der EU?", right: "Europäischer Rat", wrong: ["Europarat", "EU-Kommission", "Rat der Weisen"], "Der Europarat in Straßburg ist eine eigene Organisation außerhalb der EU."),
+                mcQ("Wie viele Gründerstaaten unterzeichneten 1957 die Römischen Verträge?", right: "6", wrong: ["9", "12", "15"], "Belgien, Deutschland, Frankreich, Italien, Luxemburg und die Niederlande."),
+                tfQ("Das Europäische Parlament wird seit 1979 direkt gewählt.", true, "Vorher entsandten die nationalen Parlamente ihre Abgeordneten."),
+                gapQ("Der Vertrag von ___ trat 2009 in Kraft und reformierte die EU.", right: "Lissabon", wrong: ["Nizza", "Amsterdam", "Maastricht"], "Er stärkte unter anderem das Europäische Parlament.")
+              ]),
+
+        Topic("organisationen", subject: "politik", title: "Internationale Organisationen", subtitle: "UNO, NATO & Co.", icon: "globe",
+              cards: [
+                rc("Die Vereinten Nationen", "globe",
+                   "Die **UNO** wurde 1945 gegründet, um den Frieden zu sichern. Fast alle Staaten der Welt sind Mitglied. Im **Sicherheitsrat** haben fünf ständige Mitglieder ein **Vetorecht**: China, Frankreich, Russland, das Vereinigte Königreich und die USA.",
+                   "Hauptsitz der UNO: New York."),
+                rc("Bündnisse und Gipfel", "person.3.fill",
+                   "Die **NATO** ist ein Verteidigungsbündnis von 1949: Ein Angriff auf ein Mitglied gilt als Angriff auf alle (**Artikel 5**). In der **G7** beraten sieben große Industriestaaten, darunter Deutschland. Die **Weltgesundheitsorganisation (WHO)** hat ihren Sitz in Genf.",
+                   "NATO-Beistandspflicht: Artikel 5.")
+              ],
+              questions: [
+                mcQ("Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?", right: "5", wrong: ["3", "10", "15"],
+                    "Jedes ständige Mitglied hat ein Vetorecht."),
+                mcQ("Wo ist der Hauptsitz der Vereinten Nationen?", right: "New York", wrong: ["Genf", "Wien", "Paris"],
+                    "Weitere wichtige UN-Standorte sind Genf, Wien und Nairobi."),
+                mcQ("In welcher Stadt wird der Friedensnobelpreis verliehen?", right: "Oslo", wrong: ["Stockholm", "Genf", "Kopenhagen"],
+                    "Die anderen Nobelpreise werden in Stockholm überreicht."),
+                mcQ("Was ist die NATO?", right: "Ein Verteidigungsbündnis", wrong: ["Ein Handelsabkommen", "Eine Hilfsorganisation", "Ein internationales Gericht"],
+                    "Sie wurde 1949 gegründet."),
+                tfQ("Ein bewaffneter Angriff auf ein NATO-Mitglied gilt als Angriff auf alle Mitglieder.", true,
+                    "Das regelt Artikel 5 des Nordatlantikvertrags."),
+                matchQ("Organisation und Sitz", [("WHO", "Genf"), ("NATO", "Brüssel"), ("UNESCO", "Paris"), ("Internationaler Strafgerichtshof", "Den Haag")],
+                       "Viele internationale Organisationen sitzen in Europa."),
+                mcQ("Wie viele Staaten gehören zur G7?", right: "7", wrong: ["5", "20", "12"],
+                    "Deutschland, Frankreich, Italien, Japan, Kanada, das Vereinigte Königreich und die USA."),
+                gapQ("Das Kinderhilfswerk der Vereinten Nationen heißt ___.", right: "UNICEF", wrong: ["UNESCO", "WHO", "UNHCR"],
+                     "UNHCR ist das Flüchtlingshilfswerk, UNESCO die Organisation für Bildung, Wissenschaft und Kultur."),
+                tfQ("Deutschland ist ständiges Mitglied im UN-Sicherheitsrat.", false,
+                    "Deutschland war aber schon mehrfach nichtständiges Mitglied."),
+                mcQ("Wann wurde die UNO gegründet?", right: "1945", wrong: ["1919", "1949", "1961"],
+                    "Sie folgte auf den gescheiterten Völkerbund von 1920."),
+                orderQ("Bring die Ereignisse in die richtige Reihenfolge", ["Gründung der UNO", "Allgemeine Erklärung der Menschenrechte", "Kubakrise", "Auflösung der Sowjetunion"],
+                       "1945, 1948, 1962 und 1991.")
+              ],
+              maps: [
+                mapCityQ("Tippe auf New York, den Sitz der Vereinten Nationen.", .usaEast,
+                         [M.newYork, M.washington, M.chicago, M.toronto, M.atlanta], answer: "New York",
+                         "Das UN-Hauptquartier steht am East River in Manhattan."),
+                mapCityQ("Tippe auf Genf, den europäischen Sitz der UNO.", .westEurope,
+                         [M.genf, M.strassburg, M.bruessel, M.paris, M.zuerich], answer: "Genf",
+                         "In Genf sitzen auch das Rote Kreuz und die WHO."),
+                mapCountryQ("Tippe auf China, ein ständiges Mitglied im UN-Sicherheitsrat.", .world, "CN",
+                            "Die anderen ständigen Mitglieder: Frankreich, Russland, das Vereinigte Königreich und die USA."),
+                mapCityQ("Tippe auf Oslo, wo der Friedensnobelpreis verliehen wird.", .scandinavia, M.skandinavien, answer: "Oslo",
+                         "Die Verleihung findet jedes Jahr am 10. Dezember statt.")
+              ],
+              advanced: [
+                mcQ("Welche fünf Staaten sind ständige Mitglieder des UN-Sicherheitsrats?", right: "USA, Russland, China, Frankreich, Großbritannien", wrong: ["USA, Russland, China, Deutschland, Japan", "USA, China, Indien, Frankreich, Großbritannien", "USA, Russland, Japan, Frankreich, Italien"], "Jeder von ihnen hat ein Vetorecht."),
+                mcQ("Wo hat der Internationale Gerichtshof der UNO seinen Sitz?", right: "Den Haag", wrong: ["Genf", "New York", "Straßburg"], "Er entscheidet Streitfälle zwischen Staaten; der Strafgerichtshof urteilt über Personen."),
+                mcQ("In welchem Jahr trat die Bundesrepublik der NATO bei?", right: "1955", wrong: ["1949", "1961", "1973"], "Im selben Jahr entstand der Warschauer Pakt."),
+                tfQ("Die Bundesrepublik und die DDR wurden 1973 Mitglieder der Vereinten Nationen.", true, "Beide Staaten wurden am selben Tag aufgenommen."),
+                gapQ("Die Weltbank und der ___ wurden 1944 in Bretton Woods beschlossen.", right: "Internationale Währungsfonds", wrong: ["Völkerbund", "Europarat", "Weltsicherheitsrat"], "Der IWF hilft Staaten in Zahlungsschwierigkeiten.")
+              ]),
+
+        Topic("demokratie", subject: "politik", title: "Demokratie & Staatsformen", subtitle: "Gewalten, Rechte, Systeme", icon: "scalemass.fill",
+              cards: [
+                rc("Gewaltenteilung", "scalemass.fill",
+                   "In einer Demokratie ist die Macht aufgeteilt: Die **Legislative** macht Gesetze, die **Exekutive** führt sie aus, die **Judikative** spricht Recht. So kontrollieren sich die Gewalten gegenseitig. Die Idee stammt vom Franzosen **Montesquieu**.",
+                   "Freie Presse gilt als „vierte Gewalt“."),
+                rc("Demokratie braucht Regeln", "megaphone.fill",
+                   "Zu einer Demokratie gehören **freie Wahlen**, mehrere Parteien, **Meinungs- und Pressefreiheit** und **unabhängige Gerichte**. In einer **Diktatur** fehlen diese Kontrollen – die Macht liegt bei einer Person oder einer Partei.",
+                   "Ohne freie Presse und unabhängige Gerichte keine Demokratie.")
+              ],
+              questions: [
+                matchQ("Begriff und Bedeutung", [("Legislative", "Gesetzgebung"), ("Exekutive", "Ausführung"), ("Judikative", "Rechtsprechung"), ("„Vierte Gewalt“", "Freie Presse")],
+                       "Die Gewalten kontrollieren sich gegenseitig."),
+                mcQ("Welcher Denker prägte die Idee der Gewaltenteilung?", right: "Montesquieu", wrong: ["Machiavelli", "Karl Marx", "Platon"],
+                    "In „Vom Geist der Gesetze“ (1748) beschrieb er die Trennung der Staatsgewalten."),
+                gapQ("Ein Staat mit einem König oder einer Königin an der Spitze heißt ___.", right: "Monarchie", wrong: ["Republik", "Oligarchie", "Föderation"],
+                     "In parlamentarischen Monarchien wie Schweden repräsentiert das Staatsoberhaupt vor allem."),
+                mcQ("Was ist ein typisches Merkmal einer Diktatur?", right: "Es gibt keine freien Wahlen.", wrong: ["Gerichte sind unabhängig.", "Die Presse ist frei.", "Mehrere Parteien konkurrieren."],
+                    "Diktaturen unterdrücken Opposition und freie Medien."),
+                tfQ("Gewaltenteilung soll Machtmissbrauch verhindern.", true,
+                    "Keine Gewalt soll allein über alles bestimmen."),
+                mcQ("Wie nennt man eine Staatsform mit einem auf Zeit gewählten Staatsoberhaupt?", right: "Republik", wrong: ["Monarchie", "Theokratie", "Oligarchie"],
+                    "Das Wort kommt vom lateinischen „res publica“ – öffentliche Sache."),
+                tfQ("In einer direkten Demokratie entscheiden die Bürger oft selbst per Volksabstimmung.", true,
+                    "In Deutschland gibt es Volksentscheide vor allem auf Landes- und Gemeindeebene."),
+                mcQ("Welches Land ist bekannt für besonders viele Volksabstimmungen?", right: "Schweiz", wrong: ["Frankreich", "Japan", "Polen"],
+                    "Die Schweizer stimmen mehrmals im Jahr über Sachfragen ab."),
+                gapQ("Die Herrschaft einer kleinen, mächtigen Gruppe nennt man ___.", right: "Oligarchie", wrong: ["Demokratie", "Monarchie", "Anarchie"],
+                     "Von griechisch „oligoi“ – wenige."),
+                mcQ("Zu welcher Gewalt gehört die Polizei?", right: "Exekutive", wrong: ["Legislative", "Judikative", "Presse"],
+                    "Sie führt Gesetze aus."),
+                tfQ("Pressefreiheit bedeutet, dass der Staat den Zeitungen vorschreibt, was sie drucken.", false,
+                    "Im Gegenteil: Eine Zensur findet nicht statt (Art. 5 GG).")
+              ],
+              maps: [
+                mapCountryQ("Tippe auf die Schweiz – das Land der Volksabstimmungen.", .europe, "CH",
+                            "Seit 1848 gab es dort über 600 nationale Volksabstimmungen."),
+                mapIdentifyQ("Diese Monarchie hat keine Verfassung in einem einzigen Dokument.", .europe, "GB",
+                             right: "Vereinigtes Königreich", wrong: ["Irland", "Island", "Dänemark"],
+                             "Die britische Verfassung besteht aus Gesetzen, Urteilen und Gewohnheiten.")
+              ],
+              advanced: [
+                mcQ("Welcher Philosoph schrieb das Werk „Vom Gesellschaftsvertrag“?", right: "Jean-Jacques Rousseau", wrong: ["Montesquieu", "Thomas Hobbes", "John Locke"], "Das Buch erschien 1762 und betont die Volkssouveränität."),
+                mcQ("Wie nennt man eine Staatsform, in der religiöse Führer im Namen Gottes herrschen?", right: "Theokratie", wrong: ["Oligarchie", "Aristokratie", "Technokratie"], "Das griechische „theos“ bedeutet Gott."),
+                mcQ("Was kennzeichnet eine repräsentative Demokratie?", right: "Gewählte Vertreter entscheiden für das Volk", wrong: ["Das Volk stimmt über jedes Gesetz ab", "Ein Monarch ernennt das Parlament", "Es gibt nur eine Partei"], "In der direkten Demokratie entscheidet das Volk dagegen selbst."),
+                tfQ("In der Weimarer Republik durften Frauen erstmals reichsweit wählen.", true, "1919 wählten sie die Nationalversammlung mit."),
+                gapQ("Die Kontrolle und Begrenzung der Gewalten untereinander nennt man „Checks and ___“.", right: "Balances", wrong: ["Controls", "Limits", "Powers"], "Das Prinzip ist besonders mit der US-Verfassung verbunden.")
+              ]),
+
+        Topic("systeme", subject: "politik", title: "Politische Systeme", subtitle: "USA, Großbritannien, Frankreich", icon: "person.crop.circle.badge.checkmark",
+              cards: [
+                rc("Parlament oder Präsident?", "person.crop.circle.badge.checkmark",
+                   "In einer **parlamentarischen Demokratie** wie Deutschland wählt das Parlament die Regierungschefin oder den Regierungschef. In einem **Präsidialsystem** wie den USA wird der Präsident eigens gewählt und ist Staatsoberhaupt und Regierungschef zugleich.",
+                   "Monarchien können Demokratien sein – etwa Schweden."),
+                rc("Westminster und Élysée", "building.fill",
+                   "Im **Vereinigten Königreich** ist der König Staatsoberhaupt, regiert wird vom **Premierminister** und dem Parlament in **Westminster**. **Frankreich** hat ein **semipräsidentielles System**: Der direkt gewählte Präsident ist mächtig, daneben gibt es einen Premierminister. Der Präsident residiert im **Élysée-Palast**.",
+                   "UK: parlamentarische Monarchie. Frankreich: semipräsidentiell.")
+              ],
+              questions: [
+                tfQ("Der US-Kongress besteht aus Senat und Repräsentantenhaus.", true,
+                    "Jeder Bundesstaat stellt zwei Senatoren, im Repräsentantenhaus zählt die Einwohnerzahl."),
+                tfQ("Das Vereinigte Königreich hat eine Verfassung in einem einzigen Dokument.", false,
+                    "Die britische Verfassung setzt sich aus Gesetzen, Urteilen und Konventionen zusammen."),
+                mcQ("Wie lange dauert eine Amtszeit des US-Präsidenten?", right: "4 Jahre", wrong: ["5 Jahre", "6 Jahre", "8 Jahre"],
+                    "Seit 1951 ist nur eine Wiederwahl erlaubt."),
+                mcQ("Wie heißt der Amtssitz des US-Präsidenten?", right: "Weißes Haus", wrong: ["Kapitol", "Pentagon", "Élysée-Palast"],
+                    "Im Kapitol tagt der Kongress, im Pentagon sitzt das Verteidigungsministerium."),
+                mcQ("Wie heißt der Amtssitz des französischen Präsidenten?", right: "Élysée-Palast", wrong: ["Louvre", "Schloss Versailles", "Hôtel Matignon"],
+                    "Im Hôtel Matignon arbeitet der Premierminister."),
+                matchQ("Land und Parlament", [("USA", "Kongress"), ("Russland", "Duma"), ("Schweden", "Reichstag"), ("Spanien", "Cortes Generales")],
+                       "Der schwedische Reichstag heißt auf Schwedisch Riksdag."),
+                gapQ("In den USA wählen Wahlleute – das Electoral College – den ___.", right: "Präsidenten", wrong: ["Senat", "Obersten Gerichtshof", "Bürgermeister"],
+                     "Darum kann ein Kandidat die meisten Stimmen holen und trotzdem verlieren."),
+                tfQ("Der Präsident Frankreichs wird direkt vom Volk gewählt.", true,
+                    "Seit 1962 – für eine Amtszeit von heute fünf Jahren."),
+                mcQ("Wer führt im Vereinigten Königreich die Regierung?", right: "Premierminister(in)", wrong: ["Der König", "Der Lord Mayor of London", "Der Sprecher des Unterhauses"],
+                    "Der König hat vor allem repräsentative Aufgaben."),
+                mcQ("Wie viele Senatoren stellt jeder US-Bundesstaat?", right: "2", wrong: ["1", "3", "Je nach Einwohnerzahl"],
+                    "So hat der Senat 100 Mitglieder."),
+                tfQ("Die Schweizer Regierung, der Bundesrat, besteht aus sieben gleichberechtigten Mitgliedern.", true,
+                    "Den Vorsitz übernimmt jedes Jahr ein anderes Mitglied.")
+              ],
+              maps: [
+                mapCityQ("Tippe auf Washington, den Sitz des US-Kongresses.", .usaEast,
+                         [M.newYork, M.washington, M.chicago, M.toronto, M.atlanta], answer: "Washington",
+                         "Das Kapitol in Washington ist Sitz von Senat und Repräsentantenhaus."),
+                mapCountryQ("Tippe auf die USA.", .world, "US", "Die USA bestehen aus 50 Bundesstaaten."),
+                mapCountryQ("Tippe auf Frankreich – Land des semipräsidentiellen Systems.", .europe, "FR",
+                            "Die heutige Verfassung, die Fünfte Republik, stammt von 1958.")
+              ],
+              advanced: [
+                mcQ("Wie heißt das Amtsenthebungsverfahren in den USA?", right: "Impeachment", wrong: ["Filibuster", "Veto", "Primary"], "Das Repräsentantenhaus klagt an, der Senat urteilt."),
+                mcQ("Was ist ein „Filibuster“?", right: "Eine Verzögerung durch Dauerreden", wrong: ["Ein Veto des Präsidenten", "Eine Vorwahl", "Ein Zuschnitt von Wahlkreisen"], "Im US-Senat braucht man meist 60 Stimmen, um die Debatte zu beenden."),
+                mcQ("Wie viele Mitglieder hat das US-Repräsentantenhaus mit Stimmrecht?", right: "435", wrong: ["100", "538", "650"], "538 ist die Zahl der Wahlleute."),
+                gapQ("Die zweite Kammer des britischen Parlaments neben dem Unterhaus ist das ___.", right: "House of Lords", wrong: ["House of Commons", "Privy Council", "Cabinet"], "Seine Mitglieder werden nicht vom Volk gewählt."),
+                mcQ("Wie viele Wahlleute-Stimmen braucht man mindestens, um US-Präsident zu werden?", right: "270", wrong: ["218", "300", "351"], "Das ist die Mehrheit von 538.")
+              ])
+    ]
+}
